@@ -1,0 +1,65 @@
+.theme-toggle {
+  position: relative;
+  width: 60px;
+  height: 32px;
+  border: none;
+  border-radius: 16px;
+  background: var(--color-bg-secondary);
+  border: 2px solid var(--color-border);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+
+  &:hover {
+    border-color: var(--color-primary);
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-primary-light);
+  }
+
+  &.dark {
+    .sun-icon {
+      opacity: 0.5;
+    }
+
+    .moon-icon {
+      opacity: 1;
+    }
+
+    .toggle-slider {
+      transform: translateX(26px);
+    }
+  }
+}
+
+.icon {
+  font-size: 14px;
+  z-index: 1;
+  transition: opacity var(--transition-fast);
+}
+
+.sun-icon {
+  opacity: 1;
+}
+
+.moon-icon {
+  opacity: 0.5;
+}
+
+
+.toggle-slider {
+  position: absolute;
+  left: 4px;
+  width: 22px;
+  height: 22px;
+  background: var(--color-primary-gradient);
+  border-radius: 50%;
+  transition: transform var(--transition-fast);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+

@@ -1,28 +1,4 @@
+<app-header />
 <main>
-  <h1>🔬 {{ title() }}</h1>
-  <p>Welcome to ScienceHub - Your scientific collaboration platform</p>
-  <section class="api-test">
-    <h2>API Connection Test</h2>
-    <button (click)="testApi()" [disabled]="loading()">
-      {{ loading() ? 'Testing...' : 'Test Backend API' }}
-    </button>
-    @if (apiMessage()) {
-      <div class="success">
-        ✅ {{ apiMessage() }}
-      </div>
-    }
-    @if (apiError()) {
-      <div class="error">
-        ❌ {{ apiError() }}
-      </div>
-    }
-  </section>
-  <section class="links">
-    <h2>Useful Links</h2>
-    <ul>
-      <li><a href="http://localhost:8080/docs" target="_blank">API Documentation (Swagger)</a></li>
-      <li><a href="http://localhost:8080/actuator/health" target="_blank">Health Check</a></li>
-    </ul>
-  </section>
+  <router-outlet />
 </main>
-<router-outlet />

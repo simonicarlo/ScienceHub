@@ -1,0 +1,16 @@
+<div class="page-wrapper">
+  <section class="articles-page">
+    <app-page-header
+      icon="📚"
+      titleStart="Science"
+      titleHighlight="Articles"
+      subtitle="Dive into bite-sized articles that explain fascinating scientific concepts in simple, accessible language.">
+    </app-page-header>
+
+    <app-card-grid
+      [items]="articles"
+      [showCategory]="true">
+    </app-card-grid>
+  </section>
+</div>
+

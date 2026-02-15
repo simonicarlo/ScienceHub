@@ -1,0 +1,12 @@
+.page-wrapper {
+  min-height: calc(100vh - var(--header-height));
+  background-color: var(--color-bg-primary);
+  transition: background-color var(--transition-normal);
+}
+
+.articles-page {
+  padding: 2rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+

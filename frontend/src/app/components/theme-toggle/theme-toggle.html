@@ -1,0 +1,11 @@
+<button
+  class="theme-toggle"
+  [class.dark]="themeService.isDark()"
+  (click)="toggleTheme()"
+  [attr.aria-label]="themeService.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+  [title]="themeService.isDark() ? 'Switch to light mode' : 'Switch to dark mode'">
+  <span class="icon sun-icon">☀️</span>
+  <span class="icon moon-icon">🌙</span>
+  <span class="toggle-slider"></span>
+</button>
+

@@ -1,0 +1,31 @@
+<section class="hero-section">
+  <div class="hero-container">
+    <div class="hero-content">
+      <h1 class="hero-title">
+        {{ titleStart }}
+        <span class="gradient-text">{{ titleHighlight }}</span>
+      </h1>
+      <p class="hero-subtitle">{{ subtitle }}</p>
+      <div class="hero-actions">
+        @for (action of actions; track action.route) {
+          <button
+            [class.btn-primary]="action.primary"
+            [class.btn-secondary]="!action.primary"
+            class="btn-large"
+            [routerLink]="action.route">
+            {{ action.label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      @for (card of floatingCards; track card.label; let i = $index) {
+        <div class="floating-card" [class]="'card-' + (i + 1)">
+          <span class="card-icon">{{ card.icon }}</span>
+          <span class="card-label">{{ card.label }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>

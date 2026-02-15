@@ -1,0 +1,29 @@
+<section class="card-grid-section" [class.feature-variant]="variant === 'feature'">
+  @if (sectionTitle) {
+    <h2 class="section-title">{{ sectionTitle }}</h2>
+  }
+
+  <div class="card-grid" [class.feature-grid]="variant === 'feature'">
+    @for (item of items; track item.id) {
+      @if (cardTemplate) {
+        <ng-container *ngTemplateOutlet="cardTemplate; context: { $implicit: item }"></ng-container>
+      } @else {
+        <div class="card" [class.coming-soon]="item.comingSoon" [class.feature-card]="variant === 'feature'">
+          <div class="card-header">
+            <span class="card-icon">{{ item.icon }}</span>
+            @if (showCategory && item.category) {
+              <span class="card-category">{{ item.category }}</span>
+            }
+          </div>
+          <h3 class="card-title">{{ item.title }}</h3>
+          <p class="card-description">{{ item.description }}</p>
+          <div class="card-footer">
+            @if (item.comingSoon) {
+              <span class="coming-soon-badge">Coming Soon</span>
+            }
+          </div>
+        </div>
+      }
+    }
+  </div>
+</section>
