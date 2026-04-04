@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { PageHeader } from '../../components/page-header/page-header';
 import { CardGrid, CardItem } from '../../components/card-grid/card-grid';
+import { ContentService } from '../../services/content.service';
 
 @Component({
   selector: 'app-simulations',
@@ -9,54 +10,15 @@ import { CardGrid, CardItem } from '../../components/card-grid/card-grid';
   styleUrl: './simulations.scss',
 })
 export class Simulations {
-  simulations: CardItem[] = [
-    {
-      id: 'pendulum',
-      title: 'Simple Pendulum',
-      description: 'Explore the physics of pendulum motion and see how length affects the period.',
-      icon: '🎯',
-      category: 'Physics',
-      comingSoon: true
-    },
-    {
-      id: 'gravity',
-      title: 'Gravity Simulator',
-      description: 'Observe how objects interact through gravitational forces in space.',
-      icon: '🌍',
-      category: 'Physics',
-      comingSoon: true
-    },
-    {
-      id: 'waves',
-      title: 'Wave Interference',
-      description: 'Visualize how waves combine and create interference patterns.',
-      icon: '🌊',
-      category: 'Physics',
-      comingSoon: true
-    },
-    {
-      id: 'circuits',
-      title: 'Circuit Builder',
-      description: 'Build and test electrical circuits with resistors, capacitors, and more.',
-      icon: '⚡',
-      category: 'Physics',
-      comingSoon: true
-    },
-    {
-      id: 'molecules',
-      title: 'Molecule Viewer',
-      description: 'Explore the 3D structure of molecules and chemical compounds.',
-      icon: '🧪',
-      category: 'Chemistry',
-      comingSoon: true
-    },
-    {
-      id: 'ecosystem',
-      title: 'Ecosystem Balance',
-      description: 'See how predator-prey relationships affect population dynamics.',
-      icon: '🦁',
-      category: 'Biology',
-      comingSoon: true
-    }
-  ];
+  private contentService = inject(ContentService);
+
+  simulations: CardItem[] = this.contentService.getSimulations().map((item) => ({
+    id: item.id,
+    title: item.title,
+    description: item.description,
+    icon: item.icon,
+    category: item.category,
+    comingSoon: item.status === 'coming-soon',
+    routerLink: item.status === 'available' ? ['/simulations', item.slug] : undefined,
+  }));
 }

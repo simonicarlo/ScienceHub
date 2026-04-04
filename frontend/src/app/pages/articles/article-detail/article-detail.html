@@ -1,0 +1,23 @@
+<div class="page-wrapper">
+  <section class="detail-page">
+    @if (article()) {
+      <div class="detail-header">
+        <a [routerLink]="['/articles']" class="back-link">← Back to Articles</a>
+        <span class="detail-icon">{{ article()!.icon }}</span>
+        <span class="detail-category">{{ article()!.category }}</span>
+        <h1 class="detail-title">{{ article()!.title }}</h1>
+        <p class="detail-description">{{ article()!.description }}</p>
+      </div>
+      <div class="detail-content">
+        <p class="content-placeholder">Article content coming soon.</p>
+        <ng-content></ng-content>
+      </div>
+    } @else {
+      <div class="not-found">
+        <h1>Article Not Found</h1>
+        <p>No article found for slug: <code>{{ slug() }}</code></p>
+        <a [routerLink]="['/articles']" class="back-link">← Back to Articles</a>
+      </div>
+    }
+  </section>
+</div>

@@ -1,5 +1,6 @@
 import { Component, Input, TemplateRef, ContentChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 export interface CardItem {
   id: string;
@@ -8,12 +9,13 @@ export interface CardItem {
   description: string;
   category?: string;
   route?: string;
+  routerLink?: string | string[];
   comingSoon?: boolean;
 }
 
 @Component({
   selector: 'app-card-grid',
-  imports: [NgTemplateOutlet],
+  imports: [NgTemplateOutlet, RouterLink],
   templateUrl: './card-grid.html',
   styleUrl: './card-grid.scss',
 })
